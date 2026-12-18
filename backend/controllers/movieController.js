@@ -168,18 +168,32 @@ exports.deleteMovie = async (req, res) => {
 };
 
 // Calculate movie viewing statistics
-exports.movieStatistics = (req, res) => {
-    const totalMovies = movies.length;      // Calculate total movies
+exports.movieStatistics = async (req, res) => {
+    try {
+        const movies = await readMovies();
 
-    // Calculate total watchlist movies
-    const totalWatchlistMovies = movies.filter(
-        movieRecord => movieRecord.status === "PLANNED" || movieRecord.status === "WATCHING"
-    ).length;
+        const stats = movies.reduce((acc, movieRecord) => {
+            acc.totalMovies++;
 
-    // Calculate total watched movies
-    const totalWatchedMovies = movies.filter(
-        movieRecord => movieRecord.status === "WATCHED"
-    ).length;
+            if (movieRecord.status === "PLANNED" || movieRecord.status === "WATCHING"){
+                acc.totalWatchlistMovies++;
+            }
 
-    res.status(200).json({totalMovies, totalWatchlistMovies, totalWatchedMovies});
-}
+            if (movieRecord.status === "WATCHED"){
+                acc.totalWatchedMovies++;
+            }
+
+            return acc;
+        }, {
+            totalMovies: 0,
+            totalWatchlistMovies: 0,
+            totalWatchedMovies: 0
+        });
+
+        return res.status(200).json(stats);
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to calculate statistics"
+        });
+    }
+};
