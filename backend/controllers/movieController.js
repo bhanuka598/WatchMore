@@ -119,7 +119,7 @@ exports.updateMovie = (req, res) => {
     const id = Number(req.params.id);
 
     const updateMovieRecord = movies.find(updateMovieRecord => updateMovieRecord.id == id);
-    
+
     if (!updateMovieRecord) {
         return res.status(404).json({
             message: "Movie not found"
@@ -129,4 +129,21 @@ exports.updateMovie = (req, res) => {
     Object.assign(updateMovieRecord, req.body);
 
     res.status(201).json(updateMovieRecord);
+};
+
+// Delete movie record
+exports.deleteMovie = (req, res) => {
+    const id = Number(req.params.id);
+
+    const exitstingMovieRecord = movies.some(exitstingMovieRecord => exitstingMovieRecord.id == id);
+
+    if (!exitstingMovieRecord) {
+        return res.status(404).json({
+            message: "Movie not found"
+        });
+    }
+
+    movies = movies.filter(exitstingMovieRecord => exitstingMovieRecord.id !== id);
+
+    res.json({ message: "Movie deleted successfully" });
 };
