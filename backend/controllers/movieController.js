@@ -52,3 +52,64 @@ exports.getMovieById = (req, res) => {
         res.status(200).json(movieRecord);
     }
 };
+
+// Create movie record
+exports.createMovie = (req, res) => {
+    const { 
+        id, 
+        title, 
+        releaseYear, 
+        genre, 
+        duration, 
+        director, 
+        posterUrl, 
+        description, 
+        status, 
+        rating, 
+        review,
+        isFavorite,
+        addedDate,
+        watchedDate
+    } = req.body;
+
+    // Check duplicate ID
+    const isDuplicate = movies.some(movieRecord => movieRecord.id === id);
+
+    if (isDuplicate) {
+        return res.status(409).json({
+            message: "Movie ID already exists"
+        });
+    }
+
+    // Check send data without title
+    if (!title || !title.trim()) {
+        return res.status(400).json({
+            message: "Movie title is required"
+        })
+    }
+
+    // Create new movie record
+    const newMovieRecord = {
+        id: id,
+        title: title,
+        releaseYear: releaseYear,
+        genre: genre,
+        duration: duration || "",
+        director: director || "",
+        posterUrl: posterUrl || "",
+        description: description || "",
+        status: status,
+        rating: rating || "",
+        review: review || "",
+        isFavorite: isFavorite,
+        addedDate: addedDate,
+        watchedDate: watchedDate || ""
+    };
+
+    movies.push(newMovieRecord);
+
+    return res.status(201).json({
+        message: "Movie record created successfully",
+        movieRecord: newMovieRecord
+    })
+};
