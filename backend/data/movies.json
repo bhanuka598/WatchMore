@@ -36,7 +36,7 @@
         "title": "Captain America: The First Avenger",
         "releaseYear": 2011,
         "genre": "Action",
-        "duration": 110,
+        "duration": 124,
         "director": "Joe Jhonston",
         "posterUrl": "https://cdn.marvel.com/content/1x/captainamericathefirstavenger_lob_crd_01_0.webp",
         "description": "Marvel's 'Captain America: The First Avenger' focuses on the early days of the Marvel Universe when Steve Rogers volunteers to participate in an experimental program that turns him into the Super Soldier known as Captain America.",
@@ -44,7 +44,7 @@
         "rating": 7,
         "review": "A thrilling movie",
         "isFavorite": true,
-        "addedDate": "2025-03-15",
+        "addedDate": "2025-03-13",
         "watchedDate": "2026-01-18"
     }
 ]
