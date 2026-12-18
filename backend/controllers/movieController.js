@@ -113,3 +113,20 @@ exports.createMovie = (req, res) => {
         movieRecord: newMovieRecord
     })
 };
+
+// Update movie record
+exports.updateMovie = (req, res) => {
+    const id = Number(req.params.id);
+
+    const updateMovieRecord = movies.find(updateMovieRecord => updateMovieRecord.id == id);
+    
+    if (!updateMovieRecord) {
+        return res.status(404).json({
+            message: "Movie not found"
+        });
+    }
+
+    Object.assign(updateMovieRecord, req.body);
+
+    res.status(201).json(updateMovieRecord);
+};
