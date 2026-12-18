@@ -12,3 +12,18 @@ const readMovies = async () => {
 
     return JSON.parse(data);
 };
+
+// Write movies to JSON file
+const writeMovies = async (movies) => {
+    await fs.writeFile(
+        filePath,
+        JSON.stringify(movies, null, 4),
+        "utf-8"
+    );
+};
+
+// Export modules
+module.exports = {
+    readMovies,
+    writeMovies
+};
