@@ -2,7 +2,7 @@ const fs = require("fs/promises");
 const path = require("path");
 
 const filePath = path.join(
-    _dirname,
+    __dirname,
     "../data/movies.json"
 );
 
