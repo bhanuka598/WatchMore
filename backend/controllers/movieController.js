@@ -125,6 +125,7 @@ exports.updateMovie = async (req, res) => {
             });
         }
 
+        Object.assign(updateMovieRecord, req.body);
         await writeMovies(movies);
 
         return res.status(201).json({
