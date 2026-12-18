@@ -37,3 +37,18 @@ let movies = [
 exports.getMovies = (req, res) => {
     res.status(200).json(movies);
 };
+
+// View movie record by id
+exports.getMovieById = (req, res) => {
+    const id = Number(req.params.id);
+
+    const movieRecord = movies.find(movieRecord => movieRecord.id == id);
+
+    if (!movieRecord) {
+        return res.status(404).json({
+            message: "Movie not found"
+        });
+    } else {
+        res.status(200).json(movieRecord);
+    }
+};
