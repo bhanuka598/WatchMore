@@ -1,9 +1,20 @@
 const express = require("express");
 const cors = require("cors");
 
-const app = express();;     // Use app fuction inside express
+const movieRoutes = require("./routes/movieRoutes");    // Import movie routes
 
+const app = express();;     // Access methods inside express
+
+// Registering middleware
 app.use(cors());    // Enable cross origin
 app.use(express.json());    // Use JSON objects to parse data with frontend
+
+// Health check route
+app.use("/api/health", (req, res) => {
+    res.json("API is healthy!");
+});
+
+// Movie routes
+app.use("/api/movies", movieRoutes);
 
 module.exports = app;

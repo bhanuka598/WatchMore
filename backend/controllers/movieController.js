@@ -1,0 +1,39 @@
+let movies = [
+    {
+        id: 1,
+        title: "The Avengers",
+        releaseYear: 2012,
+        genre: "Action",
+        duration: 143,
+        director: "Joss Whedon",
+        posterUrl: `https://cdn.marvel.com/content/1x/theavengers_lob_crd_03_0.webp`,
+        description: "Marvel Studios presents in association with Paramount Pictures Marvel's The Avengers--the super hero team up of a lifetime, featuring iconic Marvel super heroes Iron Man, the Incredible Hulk, Thor, Captain America, Hawkeye and Black Widow.",
+        status: "WATCHED",
+        rating: 7,
+        review: "A thrilling movie",
+        isFavorite: true,
+        addedDate: "2025-02-24",
+        watchedDate: "2026-01-15"
+    },
+    {
+        id: 2,
+        title: "Avengers Endgame",
+        releaseYear: 2019,
+        genre: "Action",
+        duration: 150,
+        director: "Anthony Russo",
+        posterUrl: `https://cdn.marvel.com/content/1x/avengersendgame_lob_crd_05.webp`,
+        description: "The grave course of events set in motion by Thanos that wiped out half the universe and fractured the Avengers ranks compels the remaining Avengers to take one final stand in Marvel Studios' grand conclusion to twenty-two films, 'Avengers: Endgame.'",
+        status: "WATCHED",
+        rating: 5,
+        review: "A little bit boring movie",
+        isFavorite: true,
+        addedDate: "2025-03-31",
+        watchedDate: "2026-02-22"
+    }
+];
+
+// Get all movies
+exports.getMovies = (req, res) => {
+    res.status(200).json(movies);
+};
