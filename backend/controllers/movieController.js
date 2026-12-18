@@ -142,20 +142,23 @@ exports.updateMovie = async (req, res) => {
 exports.deleteMovie = async (req, res) => {
     try {
         const movies = await readMovies();
+        const movieId = String(req.params.id);
 
-        const exitstingMovieRecord = movies.some(
-            exitstingMovieRecord => exitstingMovieRecord.id == id
+        const existingMovieRecord = movies.some(
+            movieRecord => String(movieRecord.id) === movieId
         );
 
-        if (!exitstingMovieRecord) {
+        if (!existingMovieRecord) {
             return res.status(404).json({
                 message: "Movie not found"
             });
         }
 
-        const updatedMovieRecord = movies.filter(
-            movieRecord => movieRecord.id !== req.params.id
+        const updatedMovies = movies.filter(
+            movieRecord => String(movieRecord.id) !== movieId
         );
+
+        await writeMovies(updatedMovies);
 
         return res.status(200).json({
             message: "Movie deleted successfully"
