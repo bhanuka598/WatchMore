@@ -105,26 +105,37 @@ exports.createMovie = async (req, res) => {
         });
     } catch (error) {
         return res.status(500).json({
-            message: "Failed to retrueve movies"
+            message: "Failed to create movie"
         });
     }
 };
 
 // Update movie record
-exports.updateMovie = (req, res) => {
-    const id = Number(req.params.id);
+exports.updateMovie = async (req, res) => {
+    try {
+        const movies = await readMovies();
 
-    const updateMovieRecord = movies.find(updateMovieRecord => updateMovieRecord.id == id);
+        const updateMovieRecord = movies.find(
+            updateMovieRecord => updateMovieRecord.id == req.params.id
+        );
 
-    if (!updateMovieRecord) {
-        return res.status(404).json({
-            message: "Movie not found"
+        if (!updateMovieRecord) {
+            return res.status(404).json({
+                message: "Movie not found"
+            });
+        }
+
+        await writeMovies(movies);
+
+        return res.status(201).json({
+            message: "Movie updated successfully",
+            updateMovieRecord
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to update movie"
         });
     }
-
-    Object.assign(updateMovieRecord, req.body);
-
-    res.status(201).json(updateMovieRecord);
 };
 
 // Delete movie record
