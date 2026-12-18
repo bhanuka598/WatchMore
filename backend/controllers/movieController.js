@@ -147,3 +147,20 @@ exports.deleteMovie = (req, res) => {
 
     res.json({ message: "Movie deleted successfully" });
 };
+
+// Calculate movie viewing statistics
+exports.movieStatistics = (req, res) => {
+    const totalMovies = movies.length;      // Calculate total movies
+
+    // Calculate total watchlist movies
+    const totalWatchlistMovies = movies.filter(
+        movieRecord => movieRecord.status === "PLANNED" || movieRecord.status === "WATCHING"
+    ).length;
+
+    // Calculate total watched movies
+    const totalWatchedMovies = movies.filter(
+        movieRecord => movieRecord.status === "WATCHED"
+    ).length;
+
+    res.status(200).json({totalMovies, totalWatchlistMovies, totalWatchedMovies});
+}
