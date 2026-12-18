@@ -139,20 +139,32 @@ exports.updateMovie = async (req, res) => {
 };
 
 // Delete movie record
-exports.deleteMovie = (req, res) => {
-    const id = Number(req.params.id);
+exports.deleteMovie = async (req, res) => {
+    try {
+        const movies = await readMovies();
 
-    const exitstingMovieRecord = movies.some(exitstingMovieRecord => exitstingMovieRecord.id == id);
+        const exitstingMovieRecord = movies.some(
+            exitstingMovieRecord => exitstingMovieRecord.id == id
+        );
 
-    if (!exitstingMovieRecord) {
-        return res.status(404).json({
-            message: "Movie not found"
+        if (!exitstingMovieRecord) {
+            return res.status(404).json({
+                message: "Movie not found"
+            });
+        }
+
+        const updatedMovieRecord = movies.filter(
+            movieRecord => movieRecord.id !== req.params.id
+        );
+
+        return res.status(200).json({
+            message: "Movie deleted successfully"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to delete movie"
         });
     }
-
-    movies = movies.filter(exitstingMovieRecord => exitstingMovieRecord.id !== id);
-
-    res.json({ message: "Movie deleted successfully" });
 };
 
 // Calculate movie viewing statistics
