@@ -1,3 +1,5 @@
+const { v4: uuidv4 } = require("uuid");     // Gives unique code for id
+
 const { readMovies, writeMovies } = require("../services/movieService");
 
 // Get all movies
@@ -14,17 +16,25 @@ exports.getMovies = async (req, res) => {
 };
 
 // View movie record by id
-exports.getMovieById = (req, res) => {
-    const id = Number(req.params.id);
+exports.getMovieById = async (req, res) => {
+    try {
+        const movies = await readMovies();
 
-    const movieRecord = movies.find(movieRecord => movieRecord.id == id);
+        const movieRecord = movies.find(
+            movieRecord => movieRecord.id == id
+        );
 
-    if (!movieRecord) {
-        return res.status(404).json({
-            message: "Movie not found"
-        });
-    } else {
+        if (!movieRecord) {
+            return res.status(404).json({
+                message: "Movie not found"
+            });
+        }
+
         res.status(200).json(movieRecord);
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to retrueve movies"
+        });
     }
 };
 
