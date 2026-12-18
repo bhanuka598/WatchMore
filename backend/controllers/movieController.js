@@ -71,7 +71,7 @@ exports.createMovie = async (req, res) => {
         }
 
         // Check send data without title
-        if (!title !== "string" || !title.trim()) {
+        if (!title || !title.trim()) {
             return res.status(400).json({
                 message: "Movie title is required"
             });
