@@ -13,7 +13,7 @@ const navigationItems = [
 
 function Sidebar() {
     return (
-        <aside className='w-64 min-h-screen bg-[#101827] text-white p-5'>
+        <aside className='w-64 min-h-screen shrink-0 bg-[#101827] text-white p-5'>
 
             {/* Application Logo */}
             <div className='mb-10'>
