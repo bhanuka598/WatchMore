@@ -1,7 +1,22 @@
+import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '../components/layout/Sidebar'
 import Header from '../components/layout/Header'
 
-function MainLayout({ children, title = 'Dashboard' }) {
+function MainLayout() {
+
+    const location = useLocation()
+
+    const pageTitles = {
+        '/': 'Dashboard',
+        '/movies': 'All Movies',
+        '/watchlist': 'Watchlist',
+        '/watched': 'Watched',
+        '/favorites': 'Favorites',
+        '/statistics': 'Statistics',
+    }
+
+    const title = pageTitles[location.pathname] || 'Movie Details'
+
     return (
         <div className="flex min-h-screen bg-[#101827]">
 
@@ -15,10 +30,10 @@ function MainLayout({ children, title = 'Dashboard' }) {
                 <Header title={title} />
 
                 {/* Page Content */}
-                {children}
+                <Outlet />
                 
             </main>
-            
+
         </div>
     )
 }
