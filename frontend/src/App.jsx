@@ -1,17 +1,35 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import { Sidebar } from 'lucide-react'
+import { Routes, Route } from 'react-router-dom'
+
 import MainLayout from './layouts/MainLayout'
+
 import Dashboard from './pages/Dashboard'
+import Movies from './pages/Movies'
+import Watchlist from './pages/Watchlist'
+import Watched from './pages/Watched'
+import Favorites from './pages/Favorites'
+import Statistics from './pages/Statistics'
 
 function App() {
   return (
-    <MainLayout title='Dashboard'>
-      <Dashboard />
-    </MainLayout>
+    <Routes>
+
+      <Route element={<MainLayout />}>
+
+        <Route path='/' element={<Dashboard />} />
+
+        <Route path='/movies' element={<Movies />} />
+
+        <Route path='/watchlist' element={<Watchlist />} />
+
+        <Route path='/watched' element={<Watched />} />
+
+        <Route path='/favorites' element={<Favorites />} />
+
+        <Route path='/statistics' element={<Statistics />} />
+
+      </Route>
+
+    </Routes>
   )
 }
 
