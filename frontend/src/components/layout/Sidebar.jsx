@@ -1,10 +1,10 @@
-import { LayoutDashboard, File, Bookmark, Eye, Heart, ChartNoAxesColumn } from 'lucide-react'
+import { LayoutDashboard, Film, Bookmark, Eye, Heart, ChartNoAxesColumn } from 'lucide-react'
 
 import { NavLink } from 'react-router-dom'
 
 const navigationItems = [
     { name: 'Dashboard', path: '/', icon: LayoutDashboard },
-    { name: 'All Movies', path: '/movies', icon: File },
+    { name: 'All Movies', path: '/movies', icon: Film },
     { name: 'Watchlist', path: '/watchlist', icon: Bookmark },
     { name: 'Watched', path: '/watched', icon: Eye },
     { name: 'Favorites', path: '/favorites', icon: Heart },
