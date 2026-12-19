@@ -4,12 +4,14 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import { Sidebar } from 'lucide-react'
+import MainLayout from './layouts/MainLayout'
+import Dashboard from './pages/Dashboard'
 
 function App() {
   return (
-    <div>
-      <Sidebar />
-    </div>
+    <MainLayout>
+      <Dashboard />
+    </MainLayout>
   )
 }
 
