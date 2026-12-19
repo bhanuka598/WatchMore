@@ -9,7 +9,7 @@ import Dashboard from './pages/Dashboard'
 
 function App() {
   return (
-    <MainLayout>
+    <MainLayout title='Dashboard'>
       <Dashboard />
     </MainLayout>
   )
