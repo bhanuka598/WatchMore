@@ -8,6 +8,7 @@ function MainLayout() {
 
     const pageTitles = {
         '/': 'Dashboard',
+        '/movies/new': 'Add Movie',
         '/movies': 'All Movies',
         '/watchlist': 'Watchlist',
         '/watched': 'Watched',
@@ -27,7 +28,7 @@ function MainLayout() {
             <main className='flex-1 min-w-0 p-6 text-white'>
 
                 {/* Header */}
-                <Header title={title} />
+                <Header title={title} showAddMovie={location.pathname !== '/movies/new'} />
 
                 {/* Page Content */}
                 <Outlet />

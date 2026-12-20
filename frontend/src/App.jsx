@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 
 import Dashboard from './pages/Dashboard'
+import AddMovie from './pages/AddMovie'
 import Movies from './pages/Movies'
 import Watchlist from './pages/Watchlist'
 import Watched from './pages/Watched'
@@ -16,6 +17,8 @@ function App() {
       <Route element={<MainLayout />}>
 
         <Route path='/' element={<Dashboard />} />
+
+        <Route path='/movies/new' element={<AddMovie />} />
 
         <Route path='/movies' element={<Movies />} />
 

@@ -13,3 +13,9 @@ export const getMovies = async () => {
 
     return moviesData.data
 }
+
+export const createMovie = async (movie) => {
+    const response = await axios.post(`${API_BASE_URL}/movies`, movie)
+
+    return response.data
+}
