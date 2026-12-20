@@ -1,9 +1,21 @@
 import { useState } from 'react'
-import { Film, Heart, Star } from 'lucide-react'
+import { CalendarDays, Film, Heart, Star } from 'lucide-react'
 
-function MovieCard({ movie }) {
+function MovieCard({ movie, showWatchedDate = false }) {
     const [posterFailed, setPosterFailed] = useState(false)
     const hasRating = movie.rating !== '' && movie.rating != null
+    const isDateOnly = typeof movie.watchedDate === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(movie.watchedDate)
+    const watchedDate = movie.watchedDate
+        ? new Date(isDateOnly ? `${movie.watchedDate}T00:00:00` : movie.watchedDate)
+        : null
+    const formattedWatchedDate = watchedDate && !Number.isNaN(watchedDate.getTime())
+        ? new Intl.DateTimeFormat(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+        }).format(watchedDate)
+        : null
     const statusLabels = {
         PLANNED: 'Planned',
         PENDING: 'Planned',
@@ -58,6 +70,12 @@ function MovieCard({ movie }) {
                     <p className="flex items-center gap-1.5 text-sm text-gray-200">
                         <Star size={15} fill="currentColor" className="text-[#FACC15]" />
                         {movie.rating} / 10
+                    </p>
+                )}
+                {showWatchedDate && formattedWatchedDate && (
+                    <p className="flex items-center gap-1.5 text-xs text-gray-400">
+                        <CalendarDays size={14} aria-hidden="true" />
+                        Watched {formattedWatchedDate}
                     </p>
                 )}
             </div>
