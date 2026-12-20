@@ -4,7 +4,13 @@ import { Film, Heart, Star } from 'lucide-react'
 function MovieCard({ movie }) {
     const [posterFailed, setPosterFailed] = useState(false)
     const hasRating = movie.rating !== '' && movie.rating != null
-    const status = movie.status?.toLowerCase()
+    const statusLabels = {
+        PLANNED: 'Planned',
+        PENDING: 'Planned',
+        WATCHING: 'Watching',
+        WATCHED: 'Watched',
+    }
+    const status = statusLabels[movie.status?.toUpperCase()] || movie.status?.toLowerCase()
 
     return (
         <article className="overflow-hidden rounded-xl border border-white/5 bg-[#1a2535]">
@@ -25,7 +31,7 @@ function MovieCard({ movie }) {
                 )}
 
                 {status && (
-                    <span className="absolute left-3 top-3 rounded-full bg-[#101827]/90 px-3 py-1 text-xs capitalize text-gray-100">
+                    <span className="absolute left-3 top-3 rounded-full bg-[#101827]/90 px-3 py-1 text-xs text-gray-100">
                         {status}
                     </span>
                 )}
