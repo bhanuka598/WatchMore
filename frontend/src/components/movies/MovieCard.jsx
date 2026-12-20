@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { CalendarDays, Film, Heart, Star } from 'lucide-react'
 
-function MovieCard({ movie, showWatchedDate = false }) {
+function MovieCard({
+    movie,
+    showWatchedDate = false,
+    onToggleFavorite,
+    isFavoriteUpdating = false,
+}) {
     const [posterFailed, setPosterFailed] = useState(false)
     const hasRating = movie.rating !== '' && movie.rating != null
     const isDateOnly = typeof movie.watchedDate === 'string' &&
@@ -48,12 +53,25 @@ function MovieCard({ movie, showWatchedDate = false }) {
                     </span>
                 )}
                 {movie.isFavorite && (
-                    <Heart
-                        size={18}
-                        fill="currentColor"
-                        aria-label="Favorite"
-                        className="absolute right-3 top-3 text-[#E50914]"
-                    />
+                    onToggleFavorite ? (
+                        <button
+                            type="button"
+                            aria-label={`Remove ${movie.title} from favorites`}
+                            title="Remove from favorites"
+                            disabled={isFavoriteUpdating}
+                            onClick={() => onToggleFavorite(movie)}
+                            className="absolute right-3 top-3 rounded-full bg-[#101827]/90 p-2 text-[#E50914] transition-colors hover:bg-[#E50914] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60"
+                        >
+                            <Heart size={18} fill="currentColor" aria-hidden="true" />
+                        </button>
+                    ) : (
+                        <Heart
+                            size={18}
+                            fill="currentColor"
+                            aria-label="Favorite"
+                            className="absolute right-3 top-3 text-[#E50914]"
+                        />
+                    )
                 )}
             </div>
 

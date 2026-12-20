@@ -19,3 +19,12 @@ export const createMovie = async (movie) => {
 
     return response.data
 }
+
+export const updateMovie = async (id, updates) => {
+    const response = await axios.put(
+        `${API_BASE_URL}/movies/${encodeURIComponent(id)}`,
+        updates,
+    )
+
+    return response.data
+}
