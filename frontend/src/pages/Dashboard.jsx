@@ -6,26 +6,49 @@ import { getMoviesStatistics } from '../services/movieService'
 function Dashboard() {
 
     const [stats, setStats] = useState(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+
+    // Fetch statistics and update state
+    const fetchStatistics = async () => {
+        try {
+            setLoading(true)
+            setError(null)
+
+            // 1. Call getMoviesStatistics()
+            // 2. Wait for the returned data
+            const data = await getMoviesStatistics()
+            // 3. Update stats using setStats()
+            setStats(data)
+        } catch (error) {
+            setError('Failed to load movie statistics.')
+            console.error(error)
+        } finally {
+            setLoading(false)
+        }
+    }
 
     useEffect(() => {
-        // Fetch statistics and update state
-        const fetchStatistics = async () => {
-            try {
-                // 1. Call getMoviesStatistics()
-                // 2. Wait for the returned data
-                const data = await getMoviesStatistics()
-                // 3. Update stats using setStats()
-                setStats(data)
-            } catch (error) {
-                console.error('Failed to fetch statistics', error)
-            }
-        }
-
         fetchStatistics()
     }, [])
 
-    if (!stats) {
+    if (loading) {
         return <p className="text-gray-400">Loading statistics...</p>
+    }
+
+    if (error) {
+        return (
+            <div className='text-center'>
+                <p className='text-red-400 mb-3'>{error}</p>
+
+                <button
+                    onClick={fetchStatistics}
+                    className='bg-[#E50914] text-white px-4 py-2 rounded-lg'
+                >
+                    Try Again
+                </button>
+            </div>
+        )
     }
 
     return (
