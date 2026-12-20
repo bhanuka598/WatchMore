@@ -187,11 +187,16 @@ exports.movieStatistics = async (req, res) => {
                 acc.totalWatchedMovies++;
             }
 
+            if (movieRecord.isFavorite === true){
+                acc.totalFavoriteMovies++;
+            }
+
             return acc;
         }, {
             totalMovies: 0,
             totalWatchlistMovies: 0,
-            totalWatchedMovies: 0
+            totalWatchedMovies: 0,
+            totalFavoriteMovies: 0
         });
 
         return res.status(200).json(stats);
