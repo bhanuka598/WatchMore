@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Clock3, Film, Heart, Star } from 'lucide-react'
-import { createMovie } from '../services/movieService'
+import { createMovie, getMovieById, updateMovie } from '../services/movieService'
 
 const initialForm = {
     title: '',
@@ -33,12 +33,85 @@ function getToday() {
     return `${year}-${month}-${day}`
 }
 
+function getDateInputValue(value) {
+    if (typeof value !== 'string' || !value) return ''
+
+    return value.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || ''
+}
+
+function mapMovieToForm(movie) {
+    const status = String(movie.status || '').toUpperCase()
+
+    return {
+        title: movie.title || '',
+        releaseYear: movie.releaseYear == null ? '' : String(movie.releaseYear),
+        genre: movie.genre || '',
+        duration: movie.duration == null ? '' : String(movie.duration),
+        director: movie.director || '',
+        posterUrl: movie.posterUrl || '',
+        description: movie.description || '',
+        status: status === 'PENDING' ? 'PLANNED' : status || 'PLANNED',
+        rating: movie.rating == null ? '' : String(movie.rating),
+        review: movie.review || '',
+        isFavorite: movie.isFavorite === true,
+        watchedDate: getDateInputValue(movie.watchedDate),
+    }
+}
+
 function AddMovie() {
+    const { id } = useParams()
+    const navigate = useNavigate()
+    const isEditing = Boolean(id)
     const [form, setForm] = useState(initialForm)
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [isLoadingMovie, setIsLoadingMovie] = useState(Boolean(id))
     const [posterFailed, setPosterFailed] = useState(false)
     const [error, setError] = useState('')
     const [success, setSuccess] = useState('')
+
+    const requestMovie = useCallback(() => getMovieById(id), [id])
+
+    useEffect(() => {
+        if (!isEditing) return undefined
+
+        let isActive = true
+        requestMovie()
+            .then((movie) => {
+                if (isActive) setForm(mapMovieToForm(movie))
+            })
+            .catch((requestError) => {
+                if (!isActive) return
+                setError(
+                    requestError.response?.status === 404
+                        ? 'This movie could not be found. It may have been removed.'
+                        : 'Could not load this movie. Check the backend connection and try again.',
+                )
+                console.error(requestError)
+            })
+            .finally(() => {
+                if (isActive) setIsLoadingMovie(false)
+            })
+
+        return () => {
+            isActive = false
+        }
+    }, [isEditing, requestMovie])
+
+    const retryLoadingMovie = () => {
+        setIsLoadingMovie(true)
+        setError('')
+        requestMovie()
+            .then((movie) => setForm(mapMovieToForm(movie)))
+            .catch((requestError) => {
+                setError(
+                    requestError.response?.status === 404
+                        ? 'This movie could not be found. It may have been removed.'
+                        : 'Could not load this movie. Check the backend connection and try again.',
+                )
+                console.error(requestError)
+            })
+            .finally(() => setIsLoadingMovie(false))
+    }
 
     const updateField = (event) => {
         const { name, value, type, checked } = event.target
@@ -70,7 +143,6 @@ function AddMovie() {
         setIsSubmitting(true)
 
         const movie = {
-            id: crypto.randomUUID(),
             title: form.title.trim(),
             releaseYear: form.releaseYear ? Number(form.releaseYear) : '',
             genre: form.genre.trim(),
@@ -87,18 +159,60 @@ function AddMovie() {
         }
 
         try {
-            await createMovie(movie)
-            setForm(initialForm)
-            setPosterFailed(false)
-            setSuccess('Movie added. The form is ready if you want to add another.')
+            if (isEditing) {
+                await updateMovie(id, movie)
+                navigate(`/movies/${encodeURIComponent(id)}`)
+            } else {
+                await createMovie({
+                    ...movie,
+                    id: crypto.randomUUID(),
+                    addedDate: new Date().toISOString(),
+                })
+                setForm(initialForm)
+                setPosterFailed(false)
+                setSuccess('Movie added. The form is ready if you want to add another.')
+            }
         } catch (requestError) {
             setError(
                 requestError.response?.data?.message ||
-                'Could not save the movie. Check the backend connection and try again.',
+                `Could not ${isEditing ? 'update' : 'save'} the movie. Check the backend connection and try again.`,
             )
         } finally {
             setIsSubmitting(false)
         }
+    }
+
+    if (isLoadingMovie) {
+        return (
+            <p className="py-12 text-center text-gray-400" role="status">
+                Loading movie details...
+            </p>
+        )
+    }
+
+    if (isEditing && error && !form.title) {
+        return (
+            <div className="mx-auto max-w-2xl rounded-xl bg-[#1a2535] px-6 py-10 text-center">
+                <p className="text-red-300" role="alert">{error}</p>
+                {!error.includes('could not be found') && (
+                    <button
+                        type="button"
+                        onClick={retryLoadingMovie}
+                        className="mt-5 rounded-lg bg-[#E50914] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
+                    >
+                        Try again
+                    </button>
+                )}
+                <div>
+                    <Link
+                        to="/movies"
+                        className="mt-5 inline-flex rounded-lg border border-gray-600 px-4 py-2 text-sm font-medium text-gray-200 transition-colors hover:bg-white/5"
+                    >
+                        Back to all movies
+                    </Link>
+                </div>
+            </div>
+        )
     }
 
     const inputClassName = 'mt-2 w-full rounded-lg border border-gray-600 bg-[#101827] px-3 py-2.5 text-white placeholder:text-gray-500 focus:border-[#E50914] focus:outline-none focus:ring-1 focus:ring-[#E50914]'
@@ -112,9 +226,13 @@ function AddMovie() {
                     <Film size={16} aria-hidden="true" />
                     YOUR COLLECTION
                 </p>
-                <h2 className="text-2xl font-semibold text-white">Add a movie</h2>
+                <h2 className="text-2xl font-semibold text-white">
+                    {isEditing ? 'Edit movie' : 'Add a movie'}
+                </h2>
                 <p className="mt-2 text-sm text-gray-400">
-                    Start with the title. You can fill in the optional details now or add them later.
+                    {isEditing
+                        ? 'Update the movie information below.'
+                        : 'Start with the title. You can fill in the optional details now or add them later.'}
                 </p>
             </div>
 
@@ -379,7 +497,7 @@ function AddMovie() {
 
                 <div className="flex flex-col-reverse gap-3 border-t border-white/10 pt-5 sm:flex-row sm:justify-end">
                     <Link
-                        to="/"
+                        to={isEditing ? `/movies/${encodeURIComponent(id)}` : '/'}
                         className="rounded-lg border border-gray-600 px-4 py-2.5 text-center text-sm font-medium text-gray-200 transition-colors hover:bg-white/5"
                     >
                         Cancel
@@ -389,7 +507,9 @@ function AddMovie() {
                         disabled={isSubmitting}
                         className="rounded-lg bg-[#E50914] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                        {isSubmitting ? 'Saving movie...' : 'Save movie'}
+                        {isSubmitting
+                            ? (isEditing ? 'Updating movie...' : 'Saving movie...')
+                            : (isEditing ? 'Save changes' : 'Save movie')}
                     </button>
                 </div>
             </form>

@@ -67,7 +67,7 @@
         "id": "e3ac22b5-881e-4a84-b970-feefbe907e1e",
         "title": "Spider-Man: Brand New Day",
         "releaseYear": 2026,
-        "genre": "",
+        "genre": "Action",
         "duration": 145,
         "director": "Destin Daniel Cretton",
         "posterUrl": "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
@@ -76,7 +76,7 @@
         "rating": 7,
         "review": "The best spider man so far",
         "isFavorite": true,
-        "addedDate": "2026-12-21T05:40:24.376Z",
+        "addedDate": "2026-12-21T06:51:18.559Z",
         "watchedDate": ""
     }
 ]

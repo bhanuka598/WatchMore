@@ -21,6 +21,8 @@ function App() {
 
         <Route path='/movies/new' element={<AddMovie />} />
 
+        <Route path='/movies/:id/edit' element={<AddMovie />} />
+
         <Route path='/movies/:id' element={<MovieDetails />} />
 
         <Route path='/movies' element={<Movies />} />

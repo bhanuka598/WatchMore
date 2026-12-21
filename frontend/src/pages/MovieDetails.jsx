@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import {
     ArrowLeft,
     Clock3,
+    Edit3,
     Film,
     Heart,
     Star,
@@ -10,21 +11,6 @@ import {
     Megaphone,
 } from 'lucide-react'
 import { getMovieById } from '../services/movieService'
-
-function formatDate(value) {
-    if (typeof value !== 'string' || !value) return null
-
-    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value)
-    const date = new Date(dateOnly ? `${value}T00:00:00` : value)
-
-    if (Number.isNaN(date.getTime())) return null
-
-    return new Intl.DateTimeFormat(undefined, {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-    }).format(date)
-}
 
 function MovieDetails() {
     const { id } = useParams()
@@ -131,6 +117,16 @@ function MovieDetails() {
                 <ArrowLeft size={17} aria-hidden="true" />
                 Back to all movies
             </Link>
+
+            <div className="flex justify-end">
+                <Link
+                    to={`/movies/${encodeURIComponent(movie.id)}/edit`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#E50914] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                    <Edit3 size={16} aria-hidden="true" />
+                    Edit movie
+                </Link>
+            </div>
 
             <article className="overflow-hidden rounded-2xl border border-white/5 bg-[#1a2535]">
                 <div className="grid md:grid-cols-[minmax(220px,320px)_1fr]">
