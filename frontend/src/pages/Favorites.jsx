@@ -207,13 +207,13 @@ function Favorites() {
                             />
                         </label>
 
-                        <div className="flex items-center justify-between gap-3 sm:justify-end">
-                            <label className="flex items-center gap-2 text-sm text-gray-400">
+                        <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:justify-end">
+                            <label className="min-w-0 text-sm text-gray-400">
                                 Status
                                 <select
                                     value={status}
                                     onChange={(event) => setStatus(event.target.value)}
-                                    className="rounded-lg border border-gray-600 bg-[#101827] px-2.5 py-2 text-sm text-white focus:border-[#E50914] focus:outline-none focus:ring-1 focus:ring-[#E50914]"
+                                    className="mt-1.5 w-full rounded-lg border border-gray-600 bg-[#101827] px-2.5 py-2 text-sm text-white focus:border-[#E50914] focus:outline-none focus:ring-1 focus:ring-[#E50914] sm:mt-0 sm:w-auto"
                                 >
                                     <option value="all">All statuses</option>
                                     <option value="PLANNED">Planned</option>
@@ -221,12 +221,12 @@ function Favorites() {
                                     <option value="WATCHED">Watched</option>
                                 </select>
                             </label>
-                            <label className="flex items-center gap-2 text-sm text-gray-400">
+                            <label className="min-w-0 text-sm text-gray-400">
                                 Sort
                                 <select
                                     value={sort}
                                     onChange={(event) => setSort(event.target.value)}
-                                    className="rounded-lg border border-gray-600 bg-[#101827] px-2.5 py-2 text-sm text-white focus:border-[#E50914] focus:outline-none focus:ring-1 focus:ring-[#E50914]"
+                                    className="mt-1.5 w-full rounded-lg border border-gray-600 bg-[#101827] px-2.5 py-2 text-sm text-white focus:border-[#E50914] focus:outline-none focus:ring-1 focus:ring-[#E50914] sm:mt-0 sm:w-auto"
                                 >
                                     <option value="recent">Recently added</option>
                                     <option value="title">Title A–Z</option>
