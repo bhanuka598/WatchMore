@@ -62,5 +62,21 @@
         "isFavorite": false,
         "addedDate": "2026-12-20T09:37:29.620Z",
         "watchedDate": ""
+    },
+    {
+        "id": "e3ac22b5-881e-4a84-b970-feefbe907e1e",
+        "title": "Spider-Man: Brand New Day",
+        "releaseYear": 2026,
+        "genre": "",
+        "duration": 145,
+        "director": "Destin Daniel Cretton",
+        "posterUrl": "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
+        "description": "It's a BRAND NEW DAY for Peter Parker. Fighting crime full-time as Spider-Man in a world that doesn’t remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves—a powerful villain no one can even see.",
+        "status": "WATCHING",
+        "rating": 7,
+        "review": "The best spider man so far",
+        "isFavorite": true,
+        "addedDate": "2026-12-21T05:40:24.376Z",
+        "watchedDate": ""
     }
 ]

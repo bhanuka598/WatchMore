@@ -16,7 +16,9 @@ function MainLayout() {
         '/statistics': 'Statistics',
     }
 
-    const title = pageTitles[location.pathname] || 'Movie Details'
+    const title = pageTitles[location.pathname] || (
+        location.pathname.startsWith('/movies/') ? 'Movie Details' : 'Movie Watchlist'
+    )
 
     return (
         <div className="flex min-h-screen bg-[#101827]">

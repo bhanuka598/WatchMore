@@ -21,7 +21,7 @@ exports.getMovieById = async (req, res) => {
         const movies = await readMovies();
 
         const movieRecord = movies.find(
-            movieRecord => movieRecord.id == id
+            movieRecord => String(movieRecord.id) === String(req.params.id)
         );
 
         if (!movieRecord) {

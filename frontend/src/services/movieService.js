@@ -14,6 +14,12 @@ export const getMovies = async () => {
     return moviesData.data
 }
 
+export const getMovieById = async (id) => {
+    const movieData = await axios.get(`${API_BASE_URL}/movies/${encodeURIComponent(id)}`)
+
+    return movieData.data
+}
+
 export const createMovie = async (movie) => {
     const response = await axios.post(`${API_BASE_URL}/movies`, movie)
 

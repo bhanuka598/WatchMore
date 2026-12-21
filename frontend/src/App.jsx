@@ -4,6 +4,7 @@ import MainLayout from './layouts/MainLayout'
 
 import Dashboard from './pages/Dashboard'
 import AddMovie from './pages/AddMovie'
+import MovieDetails from './pages/MovieDetails'
 import Movies from './pages/Movies'
 import Watchlist from './pages/Watchlist'
 import Watched from './pages/Watched'
@@ -19,6 +20,8 @@ function App() {
         <Route path='/' element={<Dashboard />} />
 
         <Route path='/movies/new' element={<AddMovie />} />
+
+        <Route path='/movies/:id' element={<MovieDetails />} />
 
         <Route path='/movies' element={<Movies />} />
 
