@@ -34,3 +34,9 @@ export const updateMovie = async (id, updates) => {
 
     return response.data
 }
+
+export const deleteMovie = async (id) => {
+    const response = await axios.delete(`${API_BASE_URL}/movies/${encodeURIComponent(id)}`)
+
+    return response.data
+}

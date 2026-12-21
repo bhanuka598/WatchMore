@@ -1,23 +1,29 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
     ArrowLeft,
     Clock3,
     Edit3,
     Film,
     Heart,
+    LoaderCircle,
     Star,
     Tag,
     Megaphone,
+    Trash2,
 } from 'lucide-react'
-import { getMovieById } from '../services/movieService'
+import { deleteMovie as deleteMovieRecord, getMovieById } from '../services/movieService'
 
 function MovieDetails() {
     const { id } = useParams()
+    const navigate = useNavigate()
     const [movie, setMovie] = useState(null)
     const [posterFailed, setPosterFailed] = useState(false)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+    const [isDeleting, setIsDeleting] = useState(false)
+    const [deleteError, setDeleteError] = useState('')
 
     const requestMovie = useCallback(() => getMovieById(id), [id])
 
@@ -61,6 +67,24 @@ function MovieDetails() {
                 console.error(requestError)
             })
             .finally(() => setLoading(false))
+    }
+
+    const handleDelete = async () => {
+        setIsDeleting(true)
+        setDeleteError('')
+
+        try {
+            await deleteMovieRecord(movie.id)
+            navigate('/movies', { replace: true })
+        } catch (requestError) {
+            setDeleteError(
+                requestError.response?.data?.message ||
+                'Could not delete this movie. Please try again.',
+            )
+            console.error(requestError)
+        } finally {
+            setIsDeleting(false)
+        }
     }
 
     if (loading) {
@@ -118,7 +142,7 @@ function MovieDetails() {
                 Back to all movies
             </Link>
 
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-end gap-3">
                 <Link
                     to={`/movies/${encodeURIComponent(movie.id)}/edit`}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#E50914] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -126,6 +150,17 @@ function MovieDetails() {
                     <Edit3 size={16} aria-hidden="true" />
                     Edit movie
                 </Link>
+                <button
+                    type="button"
+                    onClick={() => {
+                        setDeleteError('')
+                        setIsDeleteDialogOpen(true)
+                    }}
+                    className="inline-flex items-center gap-2 rounded-lg border border-red-500/50 px-4 py-2.5 text-sm font-semibold text-red-300 transition-colors hover:border-red-500 hover:bg-red-500/10 hover:text-red-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+                >
+                    <Trash2 size={16} aria-hidden="true" />
+                    Delete movie
+                </button>
             </div>
 
             <article className="overflow-hidden rounded-2xl border border-white/5 bg-[#1a2535]">
@@ -215,6 +250,66 @@ function MovieDetails() {
                     </div>
                 </div>
             </article>
+
+            {isDeleteDialogOpen && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+                    onMouseDown={(event) => {
+                        if (event.target === event.currentTarget && !isDeleting) {
+                            setIsDeleteDialogOpen(false)
+                            setDeleteError('')
+                        }
+                    }}
+                >
+                    <section
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="delete-movie-heading"
+                        aria-describedby="delete-movie-description"
+                        className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1a2535] p-6 shadow-2xl"
+                    >
+                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-red-500/10 text-red-400">
+                            <Trash2 size={20} aria-hidden="true" />
+                        </div>
+                        <h2 id="delete-movie-heading" className="text-lg font-semibold text-white">
+                            Delete this movie?
+                        </h2>
+                        <p id="delete-movie-description" className="mt-2 text-sm leading-6 text-gray-300">
+                            <span className="font-medium text-white">{movie.title}</span> will be permanently removed from your collection.
+                            This action cannot be undone.
+                        </p>
+
+                        {deleteError && (
+                            <p className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300" role="alert">
+                                {deleteError}
+                            </p>
+                        )}
+
+                        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                            <button
+                                type="button"
+                                disabled={isDeleting}
+                                onClick={() => {
+                                    setIsDeleteDialogOpen(false)
+                                    setDeleteError('')
+                                }}
+                                className="rounded-lg border border-gray-600 px-4 py-2.5 text-sm font-medium text-gray-200 transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                disabled={isDeleting}
+                                onClick={handleDelete}
+                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {isDeleting && <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />}
+                                {isDeleting ? 'Deleting...' : 'Delete permanently'}
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            )}
         </div>
     )
 }
