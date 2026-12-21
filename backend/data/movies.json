@@ -32,22 +32,6 @@
         "watchedDate": "2026-02-22"
     },
     {
-        "id": 3,
-        "title": "Captain America: The First Avenger",
-        "releaseYear": 2011,
-        "genre": "Action",
-        "duration": 124,
-        "director": "Joe Jhonston",
-        "posterUrl": "https://cdn.marvel.com/content/1x/captainamericathefirstavenger_lob_crd_01_0.webp",
-        "description": "Marvel's 'Captain America: The First Avenger' focuses on the early days of the Marvel Universe when Steve Rogers volunteers to participate in an experimental program that turns him into the Super Soldier known as Captain America.",
-        "status": "PENDING",
-        "rating": 7,
-        "review": "A thrilling movie",
-        "isFavorite": true,
-        "addedDate": "2025-03-13",
-        "watchedDate": "2026-01-18"
-    },
-    {
         "id": "9bb9f2ff-a191-473e-a3d0-803d8fbd053f",
         "title": "Avengers: Doomsday",
         "releaseYear": 2026,
@@ -77,6 +61,38 @@
         "review": "The best spider man so far",
         "isFavorite": true,
         "addedDate": "2026-12-21T06:51:18.559Z",
+        "watchedDate": ""
+    },
+    {
+        "id": "8f8f4a71-2a01-40ea-883a-470c2518b0c1",
+        "title": "Forever My Girl",
+        "releaseYear": 2018,
+        "genre": "Music",
+        "duration": 108,
+        "director": "Bethany Ashton Wolf",
+        "posterUrl": "https://resizing.flixster.com/bznYfjtx2djmlfRkK1_71JPAj1A=/164x246/v2/https://resizing.flixster.com/7Yvbi2u9llIwsfcATaSWG6_5ivQ=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzQ5OGM0MDhkLWMyYTEtNGE3OC1hM2U5LTc5NDk0MjY0MGRkOC53ZWJw",
+        "description": "Forever My Girl tells the story of country music super-star Liam Page (Alex Roe) who left his bride, Josie (Jessica Rothe), at the altar choosing fame and fortune instead. However, Liam never got over Josie, his one true love, nor did he ever forget his Southern roots in the small community where he was born and raised. When he unexpectedly returns to his hometown for the funeral of his high school best friend, Liam is suddenly faced with the consequences of all that he left behind.",
+        "status": "WATCHED",
+        "rating": 9,
+        "review": "An interesting movie. This movie highlights family bond",
+        "isFavorite": true,
+        "addedDate": "2026-12-21T07:24:31.409Z",
+        "watchedDate": "2026-01-10"
+    },
+    {
+        "id": "637c8a88-03ff-40cd-b9b2-a9b9b284af4c",
+        "title": "All My Life",
+        "releaseYear": 2020,
+        "genre": "Romance",
+        "duration": 93,
+        "director": "Marc Meyers",
+        "posterUrl": "https://resizing.flixster.com/75Sd5bZwMq_i11jrEjMe8iYkBxk=/164x246/v2/https://resizing.flixster.com/oQef21flPLLRtlhkUGiZDAhc1i4=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2Q5ODM5MzUxLTIyZDMtNDIwZi05OGQ4LTlkNDhjZWIzYmRjMy5qcGc=",
+        "description": "All My Life is a 2020 American romantic drama film directed by Marc Meyers, from a screenplay by Todd Rosenberg, based on the true story of Solomon Chau and Jennifer Carter, a young couple that rushes to put their wedding together after Solomon is diagnosed with liver cancer.[5] The film stars Jessica Rothe, Harry Shum Jr., Kyle Allen, Chrissie Fit, Jay Pharoah, Marielle Scott, and Keala Settle.\n\nThe film was theatrically released in the United Kingdom on October 23, 2020, and in the United States on December 4, 2020, by Universal Pictures. Critics praised the performances and chemistry of the leads, but noted the film as cliché.",
+        "status": "PLANNED",
+        "rating": 6,
+        "review": "All My Life is sugary enough to give you a cavity, but in its better moments it is a reminder to embrace life and roll with the punches, no matter what happens",
+        "isFavorite": false,
+        "addedDate": "2026-12-21T07:31:45.434Z",
         "watchedDate": ""
     }
 ]
