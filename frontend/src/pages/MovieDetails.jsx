@@ -6,6 +6,8 @@ import {
     Film,
     Heart,
     Star,
+    Tag,
+    Megaphone,
 } from 'lucide-react'
 import { getMovieById } from '../services/movieService'
 
@@ -114,27 +116,11 @@ function MovieDetails() {
 
     const statusLabels = {
         PLANNED: 'Planned',
-        PENDING: 'Planned',
         WATCHING: 'Watching',
         WATCHED: 'Watched',
     }
     const status = statusLabels[String(movie.status || '').toUpperCase()] || movie.status
-    const watchedDate = formatDate(movie.watchedDate)
-    const addedDate = formatDate(movie.addedDate)
     const hasRating = movie.rating !== '' && movie.rating != null
-    const detailFields = [
-        { label: 'Movie ID', value: movie.id },
-        { label: 'Release year', value: movie.releaseYear },
-        { label: 'Genre', value: movie.genre },
-        { label: 'Runtime', value: movie.duration ? `${movie.duration} minutes` : '' },
-        { label: 'Director', value: movie.director },
-        { label: 'Status', value: status },
-        { label: 'Rating', value: hasRating ? `${movie.rating} / 10` : '' },
-        { label: 'Favorite', value: movie.isFavorite ? 'Yes' : 'No' },
-        { label: 'Added date', value: addedDate },
-        { label: 'Watched date', value: watchedDate },
-        { label: 'Poster URL', value: movie.posterUrl },
-    ]
 
     return (
         <div className="mx-auto max-w-5xl space-y-6">
@@ -199,26 +185,20 @@ function MovieDetails() {
                                         {movie.duration} min
                                     </span>
                                 )}
+                                {movie.genre && (
+                                    <span className="inline-flex items-center gap-2 rounded-lg bg-[#101827] px-3 py-2 text-sm text-gray-200">
+                                        <Tag size={16} className="text-gray-400" aria-hidden="true" />
+                                        {movie.genre}
+                                    </span>
+                                )}
+                                {movie.director && (
+                                    <span className="inline-flex items-center gap-2 rounded-lg bg-[#101827] px-3 py-2 text-sm text-gray-200">
+                                        <Megaphone size={16} className="text-gray-400" aria-hidden="true" />
+                                        Directed by: {movie.director}
+                                    </span>
+                                )}
                             </div>
                         </div>
-
-                        <section aria-labelledby="all-movie-details-heading">
-                            <h3 id="all-movie-details-heading" className="mb-4 font-semibold text-white">
-                                Complete movie details
-                            </h3>
-                            <dl className="grid gap-x-6 gap-y-4 border-y border-white/10 py-5 sm:grid-cols-2">
-                                {detailFields.map(({ label, value }) => (
-                                    <div key={label} className={label === 'Poster URL' ? 'sm:col-span-2' : ''}>
-                                        <dt className="text-xs font-medium uppercase tracking-wide text-gray-500">
-                                            {label}
-                                        </dt>
-                                        <dd className="mt-1 break-words text-sm text-gray-200">
-                                            {value !== '' && value != null ? String(value) : 'Not provided'}
-                                        </dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </section>
 
                         <section aria-labelledby="movie-description-heading">
                             <h3 id="movie-description-heading" className="font-semibold text-white">Overview</h3>
