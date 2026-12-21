@@ -16,7 +16,11 @@ function MainLayout() {
         '/statistics': 'Statistics',
     }
 
-    const title = pageTitles[location.pathname] || 'Movie Details'
+    const title = location.pathname.endsWith('/edit')
+        ? 'Edit Movie'
+        : pageTitles[location.pathname] || (
+        location.pathname.startsWith('/movies/') ? 'Movie Details' : 'Movie Watchlist'
+    )
 
     return (
         <div className="flex min-h-screen bg-[#101827]">
@@ -28,7 +32,10 @@ function MainLayout() {
             <main className='flex-1 min-w-0 p-6 text-white'>
 
                 {/* Header */}
-                <Header title={title} showAddMovie={location.pathname !== '/movies/new'} />
+                <Header
+                    title={title}
+                    showAddMovie={location.pathname !== '/movies/new' && !location.pathname.endsWith('/edit')}
+                />
 
                 {/* Page Content */}
                 <Outlet />
